@@ -1,6 +1,6 @@
-Extension { #name : #PreActionIterator }
+Extension { #name : 'PreActionIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 PreActionIterator class >> example [
 	<exampleWithExpectedResult: '#(1 2 3)'>
 	| iterator |

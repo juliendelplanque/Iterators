@@ -1,24 +1,25 @@
 Class {
-	#name : #SetIteratorExtensionsTest,
-	#superclass : #TestCase,
+	#name : 'SetIteratorExtensionsTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'set'
 	],
-	#category : #'Iterators-CollectionsExtensions-Tests'
+	#category : 'Iterators-CollectionsExtensions-Tests',
+	#package : 'Iterators-CollectionsExtensions-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 SetIteratorExtensionsTest >> setUp [
 	super setUp.
 	set := #(1 2 3) asSet.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 SetIteratorExtensionsTest >> testIterator [
 	self assertCollection: (set iterator upToEndAs: Array) equals: (set collect: #yourself as: Array)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 SetIteratorExtensionsTest >> testIteratorEmptySet [
 	| emptySet |
 	emptySet := Set new.

@@ -1,6 +1,6 @@
-Extension { #name : #SortIterator }
+Extension { #name : 'SortIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SortIterator class >> example [
 	<exampleWithExpectedResult: '#(3 2 1)'>
 	| iterator |
@@ -10,7 +10,7 @@ SortIterator class >> example [
 		outputTo: Array
 ]
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SortIterator class >> example2 [
 	<exampleWithExpectedResult: '#(3 2 1)'>
 	| iterator |

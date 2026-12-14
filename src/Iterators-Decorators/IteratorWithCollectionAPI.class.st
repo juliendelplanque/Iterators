@@ -2,12 +2,14 @@
 I am an iterator decorator that provides an API similar to Collection's API.
 "
 Class {
-	#name : #IteratorWithCollectionAPI,
-	#superclass : #IteratorDecorator,
-	#category : #'Iterators-Decorators-Decorators'
+	#name : 'IteratorWithCollectionAPI',
+	#superclass : 'IteratorDecorator',
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorWithCollectionAPI >> allButFirst [
 	"Answer an array containing all but the first element.
 	 Raise an error if there are not enough elements."
@@ -15,14 +17,14 @@ IteratorWithCollectionAPI >> allButFirst [
 	^ self allButFirst: 1
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorWithCollectionAPI >> allButFirst: n [
 	"Answer an array  containing all but the first n elements.
 	 Raise an error if there are not enough elements."
 	^ (self decoratedBy: n skipIt) upToEnd
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> allSatisfy: aBlock [
 	"Evaluate aBlock with the nodes of the receiver.
 	If aBlock returns false for any element return false.
@@ -32,7 +34,7 @@ IteratorWithCollectionAPI >> allSatisfy: aBlock [
 	^ true
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> anySatisfy: aBlock [
 	"Evaluate aBlock with the nodes of the receiver.
 	If aBlock returns true for any element return true.
@@ -42,12 +44,12 @@ IteratorWithCollectionAPI >> anySatisfy: aBlock [
 	^ false
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> collect: aBlock [
 	^ self collect: aBlock as: Array
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> collect: aBlock as: aSequenceableCollection [
 	"Evaluate aBlock with each of the receiver's elements as the argument.  
 	Collect the resulting values into an instance of aSequenceableCollection.
@@ -57,7 +59,7 @@ IteratorWithCollectionAPI >> collect: aBlock as: aSequenceableCollection [
 		self do: [ :each | stream nextPut: (aBlock value: each)] ].
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> count: aBlock [ 
 	"Evaluate aBlock with each of the receiver's nodes as the argument.  
 	Answer the number of nodes that answered true."
@@ -68,17 +70,17 @@ IteratorWithCollectionAPI >> count: aBlock [
 	^ sum
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> detect: aBlock [
 	^ self detect: aBlock ifNone: [ NotFound signalFor: aBlock ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> detect: aBlock ifFound: ifFoundBlock [
 	self detect: aBlock ifFound: ifFoundBlock ifNone: [ "Do nothing on purpose" ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> detect: aBlock ifFound: ifFoundBlock ifNone: ifNoneBlock [
 	"Search for the first node for which aBlock returns true.
 	 If found, evaluate ifFoundBlock with the found node as arg.
@@ -90,12 +92,12 @@ IteratorWithCollectionAPI >> detect: aBlock ifFound: ifFoundBlock ifNone: ifNone
 	^ ifNoneBlock value
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> detect: aBlock ifNone: ifNoneBlock [
 	^ self detect: aBlock ifFound: [ :found | found ] ifNone: ifNoneBlock
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> detectMax: aBlock [
 	"Evaluate aBlock with node of the receiver's nodes as the argument. 
 	Answer the element for which aBlock evaluates to the highest magnitude.
@@ -116,7 +118,7 @@ IteratorWithCollectionAPI >> detectMax: aBlock [
 	^ maxElement
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> detectMin: aBlock [
 	"Evaluate aBlock with each of the receiver's nodes as the argument. 
 	Answer the element for which aBlock evaluates to the lowest number.
@@ -137,14 +139,14 @@ IteratorWithCollectionAPI >> detectMin: aBlock [
 	^ minElement
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> do: aBlock [
 	"Executes aBlock on all the objects returned by #next until #hasNextReturn false."
 	[ self hasNext ] whileTrue: [ 
 		aBlock value: self next ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> do: doBlock separatedBy: separatorBlock [
 	"Evaluate the doBlock for all nodes in the receiver,
 	and evaluate the separatorBlock between."
@@ -159,7 +161,7 @@ IteratorWithCollectionAPI >> do: doBlock separatedBy: separatorBlock [
 		doBlock value: each ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> identityIncludes: anObject [ 
 	"Answer whether anObject is one of the receiver's elements."
 
@@ -167,7 +169,7 @@ IteratorWithCollectionAPI >> identityIncludes: anObject [
 	^false
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> ifEmpty: aBlock [
 	"Evaluate the given block, answering its value if the receiver is empty, otherwise answer the receiver."
 
@@ -176,7 +178,7 @@ IteratorWithCollectionAPI >> ifEmpty: aBlock [
 		ifFalse: [ self ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> ifEmpty: emptyBlock ifNotEmpty: notEmptyBlock [
 	"Evaluate emptyBlock if I'm empty, notEmptyBlock otherwise"
 	"If the notEmptyBlock has an argument, eval with the receiver as its argument"
@@ -185,7 +187,7 @@ IteratorWithCollectionAPI >> ifEmpty: emptyBlock ifNotEmpty: notEmptyBlock [
 	^notEmptyBlock cull: self
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> ifNotEmpty: aBlock [
 	"Evaluate the given block with the receiver as argument, answering its value
     unless the receiver is empty, in which case answer the receiver."
@@ -196,7 +198,7 @@ IteratorWithCollectionAPI >> ifNotEmpty: aBlock [
 
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> ifNotEmpty: notEmptyBlock ifEmpty: emptyBlock [
 	"Evaluate emptyBlock if I'm empty, notEmptyBlock otherwise
 	 If the notEmptyBlock has an argument, eval with the receiver as its argument"
@@ -205,14 +207,14 @@ IteratorWithCollectionAPI >> ifNotEmpty: notEmptyBlock ifEmpty: emptyBlock [
 	^emptyBlock value
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> includes: anObject [ 
 	"Answer whether anObject is one of the receiver's elements."
 
 	^ self anySatisfy: [:each | each = anObject]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> includesAll: aCollection [ 
 	"Answer whether all the elements of aCollection are in the receiver."
 	self flag: #TODO;error. "Can not be implemented as done below."
@@ -220,24 +222,24 @@ IteratorWithCollectionAPI >> includesAll: aCollection [
 	^ true
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> includesAny: aCollection [ 
 	"Answer whether any element of aCollection is one of the receiver's elements."
 	aCollection do: [:elem | (self includes: elem) ifTrue: [^ true]].
 	^ false
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> isEmpty [
 	^ self atEnd
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> isNotEmpty [
 	^ self hasNext
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorWithCollectionAPI >> iterator [
 	"To be polymorphic with objects providing an iterator.
 	 No need to decorate twice.
@@ -245,7 +247,7 @@ IteratorWithCollectionAPI >> iterator [
 	^ self
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorWithCollectionAPI >> occurrencesOf: anObject [ 
 	"Answer how many of the receiver's elements are equal to anObject."
 
@@ -255,12 +257,12 @@ IteratorWithCollectionAPI >> occurrencesOf: anObject [
 	^tally
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> reject: aBlock [
 	^ self reject: aBlock as: Array
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> reject: aBlock as: aSequenceableCollectionClass [
 	"Selects nodes of the AST for which aBlock returns false.
 	 Returns these nodes in aSequenceableCollectionClass instance."
@@ -270,12 +272,12 @@ IteratorWithCollectionAPI >> reject: aBlock as: aSequenceableCollectionClass [
 			ifFalse: [ stream nextPut: child ] ] ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> select: aBlock [
 	^ self select: aBlock as: Array
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> select: aBlock as: aSequenceableCollectionClass [
 	"Select nodes of the AST for which aBlock returns true.
 	 Returns these nodes in aSequenceableCollectionClass instance."
@@ -285,13 +287,13 @@ IteratorWithCollectionAPI >> select: aBlock as: aSequenceableCollectionClass [
 			ifTrue: [ stream nextPut: child ] ] ]
 ]
 
-{ #category : #sorting }
+{ #category : 'sorting' }
 IteratorWithCollectionAPI >> sorted [
 	
 	^ self sorted: [ :a :b| a <= b ]
 ]
 
-{ #category : #sorting }
+{ #category : 'sorting' }
 IteratorWithCollectionAPI >> sorted: aSortBlockOrNil [
 	"Return an array which contains the same elements as self but its 
 elements are sorted by aSortBlockOrNil. The block should take two arguments and return true if 
@@ -301,7 +303,7 @@ comparison."
 	^self upToEnd sort: aSortBlockOrNil
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 IteratorWithCollectionAPI >> sum: aBlock [
 	"Evaluate aBlock with each of the receiver's nodes as the argument. 
 	Return the sum of the answers."

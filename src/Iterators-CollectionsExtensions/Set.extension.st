@@ -1,6 +1,6 @@
-Extension { #name : #Set }
+Extension { #name : 'Set' }
 
-{ #category : #'*Iterators-CollectionsExtensions' }
+{ #category : '*Iterators-CollectionsExtensions' }
 Set >> basicIterator [
 	tally = 0
 		ifTrue: [ ^ NullIterator new ].
@@ -9,7 +9,7 @@ Set >> basicIterator [
 			outputTo: [ :object | object enclosedElement ] collectIt
 ]
 
-{ #category : #'*Iterators-CollectionsExtensions' }
+{ #category : '*Iterators-CollectionsExtensions' }
 Set >> iterator [
 	^ self basicIterator withCollectionAPI
 ]

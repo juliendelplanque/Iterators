@@ -2,17 +2,18 @@
 I am an abstract class holding tests for a tree iterator.
 "
 Class {
-	#name : #TreeIteratorTest,
-	#superclass : #IteratorTest,
-	#category : #'Iterators-Trees-Tests'
+	#name : 'TreeIteratorTest',
+	#superclass : 'IteratorTest',
+	#category : 'Iterators-Trees-Tests',
+	#package : 'Iterators-Trees-Tests'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 TreeIteratorTest class >> isAbstract [
 	^ self = TreeIteratorTest
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TreeIteratorTest >> objectToWalk [
 	^ #(1 #(2 #(2)) #(4 #(5 #(6 #(3))) #(4)))
 ]

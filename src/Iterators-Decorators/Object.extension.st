@@ -1,6 +1,6 @@
-Extension { #name : #Object }
+Extension { #name : 'Object' }
 
-{ #category : #'*Iterators-Decorators' }
+{ #category : '*Iterators-Decorators' }
 Object >> iteratorShouldSplit: anObject [
 	^ self = anObject
 ]

@@ -1,6 +1,6 @@
-Extension { #name : #FlattenIterator }
+Extension { #name : 'FlattenIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 FlattenIterator class >> example [
 	<exampleWithExpectedResult: '#(1 2 3)'>
 	| iterator |

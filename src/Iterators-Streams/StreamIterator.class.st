@@ -3,44 +3,45 @@ I am an iterator that wrap a Stream.
 I allow one to use all the power of iterator decorators over (read) streams.
 "
 Class {
-	#name : #StreamIterator,
-	#superclass : #Iterator,
+	#name : 'StreamIterator',
+	#superclass : 'Iterator',
 	#instVars : [
 		'stream'
 	],
-	#category : #'Iterators-Streams'
+	#category : 'Iterators-Streams',
+	#package : 'Iterators-Streams'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 StreamIterator class >> stream: stream [
 	^ self new
 		stream: stream;
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 StreamIterator >> hasNext [
 	^ self stream atEnd not
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 StreamIterator >> next [
 	self checkHasNext.
 	^ self stream next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 StreamIterator >> peek [
 	self checkHasNext.
 	^ self stream peek
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 StreamIterator >> stream [
 	^ stream
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 StreamIterator >> stream: anObject [
 	stream := anObject
 ]

@@ -1,6 +1,6 @@
-Extension { #name : #GroupedByIterator }
+Extension { #name : 'GroupedByIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 GroupedByIterator class >> example [
 	<exampleWithExpectedResult: '{true->#(1 3). false->#(2)}'>
 	| iterator |

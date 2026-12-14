@@ -6,23 +6,24 @@ My subclasses define concrete walks on a tree.
 I store the #root of the tree and a block to access children of any node reached (#childrenBlock).
 "
 Class {
-	#name : #TreeIterator,
-	#superclass : #Iterator,
+	#name : 'TreeIterator',
+	#superclass : 'Iterator',
 	#instVars : [
 		'root',
 		'childrenBlock'
 	],
-	#category : #'Iterators-Trees'
+	#category : 'Iterators-Trees',
+	#package : 'Iterators-Trees'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TreeIterator class >> root: anObject childrenBlock: aBlock [
 	^ self new
 		initializeForRoot: anObject childrenBlock: aBlock;
 		yourself
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 TreeIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 	root := anObject.
 	childrenBlock := aBlock

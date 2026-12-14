@@ -1,11 +1,11 @@
-Extension { #name : #ReadStream }
+Extension { #name : 'ReadStream' }
 
-{ #category : #'*Iterators-Streams-StreamsExtensions' }
+{ #category : '*Iterators-Streams-StreamsExtensions' }
 ReadStream >> basicIterator [
 	^ StreamIterator stream: self
 ]
 
-{ #category : #'*Iterators-Streams-StreamsExtensions' }
+{ #category : '*Iterators-Streams-StreamsExtensions' }
 ReadStream >> iterator [
 	^ self basicIterator withCollectionAPI
 ]

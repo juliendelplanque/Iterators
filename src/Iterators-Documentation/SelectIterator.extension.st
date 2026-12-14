@@ -1,6 +1,6 @@
-Extension { #name : #SelectIterator }
+Extension { #name : 'SelectIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SelectIterator class >> example [
 	<exampleWithExpectedResult: '#(1 3)'>
 	| iterator |
@@ -10,7 +10,7 @@ SelectIterator class >> example [
 		outputTo: Array
 ]
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SelectIterator class >> exampleReject [
 	<exampleWithExpectedResult: '#(1 3)'>
 	| iterator |

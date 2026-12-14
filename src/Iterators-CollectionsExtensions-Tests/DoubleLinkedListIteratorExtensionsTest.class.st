@@ -1,13 +1,14 @@
 Class {
-	#name : #DoubleLinkedListIteratorExtensionsTest,
-	#superclass : #TestCase,
+	#name : 'DoubleLinkedListIteratorExtensionsTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'doubleLinkedList'
 	],
-	#category : #'Iterators-CollectionsExtensions-Tests'
+	#category : 'Iterators-CollectionsExtensions-Tests',
+	#package : 'Iterators-CollectionsExtensions-Tests'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 DoubleLinkedListIteratorExtensionsTest >> setUp [
 	super setUp.
 	doubleLinkedList := DoubleLinkedList new
@@ -15,14 +16,14 @@ DoubleLinkedListIteratorExtensionsTest >> setUp [
 								yourself
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DoubleLinkedListIteratorExtensionsTest >> testIterator [
 	self
 		assert: (doubleLinkedList iterator upToEndAs: Array)
 		equals: (OrderedCollection new addAll: (doubleLinkedList); asArray) "Hack because DoubleLinkedList does not inherit from sequenceable collection..."
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 DoubleLinkedListIteratorExtensionsTest >> testReversedIterator [
 	self
 		assert: (doubleLinkedList reversedIterator upToEndAs: Array)

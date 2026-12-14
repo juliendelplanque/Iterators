@@ -4,14 +4,16 @@ Those groups are delimited by my two-arguments block.
 If the block is evaluated to true for two sequential incoming objects, a group finishes there and another one starts.
 "
 Class {
-	#name : #PiecesCutWhereIterator,
-	#superclass : #BufferizedIterator,
+	#name : 'PiecesCutWhereIterator',
+	#superclass : 'BufferizedIterator',
 	#traits : 'TIteratorDecoratorWithBlock',
 	#classTraits : 'TIteratorDecoratorWithBlock classTrait',
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 PiecesCutWhereIterator >> bufferizeNext [
 	| previous toAddInBuffer |
 	buffer := OrderedCollection new.
@@ -44,7 +46,7 @@ PiecesCutWhereIterator >> bufferizeNext [
 	buffer := buffer asArray
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 PiecesCutWhereIterator >> hasNext [
 	buffer ifNil: [ self bufferizeNext ].
 	

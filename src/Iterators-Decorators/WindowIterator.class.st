@@ -9,25 +9,27 @@ For example:
 	upToEnd ""#(#(1 2) #(2 3) #(3 4) #(4 5) #(5 6) #(6 7) #(7 8) #(8 9) #(9 10))""
 "
 Class {
-	#name : #WindowIterator,
-	#superclass : #IteratorDecorator,
+	#name : 'WindowIterator',
+	#superclass : 'IteratorDecorator',
 	#instVars : [
 		'windowSize',
 		'window',
 		'reachedEnd',
 		'step'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 WindowIterator class >> windowSize: windowSize [
 	^ self new
 		windowSize: windowSize;
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 WindowIterator class >> windowSize: windowSize step: anInteger [
 	^ self new
 		windowSize: windowSize;
@@ -35,25 +37,25 @@ WindowIterator class >> windowSize: windowSize step: anInteger [
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 WindowIterator >> hasNext [
 	^ reachedEnd not
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 WindowIterator >> initialize [
 	super initialize.
 	self step: 1.
 	reachedEnd := false
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 WindowIterator >> initializeWindow [
 	window := DoubleLinkedList new.
 	self decoratedIterator upTo: windowSize into: window
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 WindowIterator >> next [
 	| toReturn |
 	toReturn := self peek.
@@ -66,29 +68,29 @@ WindowIterator >> next [
 	^ toReturn
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 WindowIterator >> peek [
 	self checkHasNext.
 	window ifNil: [ self initializeWindow ].
 	^ window asArray
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 WindowIterator >> step [
 	^ step
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 WindowIterator >> step: anObject [
 	step := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 WindowIterator >> windowSize [
 	^ windowSize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 WindowIterator >> windowSize: anObject [
 	windowSize := anObject
 ]

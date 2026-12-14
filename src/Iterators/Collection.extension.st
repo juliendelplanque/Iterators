@@ -1,11 +1,11 @@
-Extension { #name : #Collection }
+Extension { #name : 'Collection' }
 
-{ #category : #'*Iterators' }
+{ #category : '*Iterators' }
 Collection class >> decorate: anIterator [
 	^ anIterator upToEndAs: self
 ]
 
-{ #category : #'*Iterators' }
+{ #category : '*Iterators' }
 Collection >> decorate: anIterator [
 	^ anIterator upToEndInto: self
 ]

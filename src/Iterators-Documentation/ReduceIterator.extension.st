@@ -1,6 +1,6 @@
-Extension { #name : #ReduceIterator }
+Extension { #name : 'ReduceIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 ReduceIterator class >> example [
 	<exampleWithExpectedResult: '#(6)'>
 	| iterator |

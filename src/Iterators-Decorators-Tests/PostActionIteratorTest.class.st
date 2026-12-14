@@ -2,24 +2,25 @@
 A PostActionIteratorTest is a test class for testing the behavior of PostActionIterator
 "
 Class {
-	#name : #PostActionIteratorTest,
-	#superclass : #IteratorDecoratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'PostActionIteratorTest',
+	#superclass : 'IteratorDecoratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 PostActionIteratorTest >> createIteratorOn: anIterator [
 	^ (PostActionIterator decorate: anIterator)
 			block: [ :x | 42 ]; "Result of the block is discarded."
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PostActionIteratorTest >> iteratorWalk [
 	^ #(1 2 3 4 5 6 7 8 9 10)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 PostActionIteratorTest >> testExectionOrder [
 	| order |
 	order := OrderedCollection new.

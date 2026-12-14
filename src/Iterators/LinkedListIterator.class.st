@@ -7,8 +7,8 @@ Internally, I use
 - a block to extract the actual object to be returned by #peek and #next from the link object.
 "
 Class {
-	#name : #LinkedListIterator,
-	#superclass : #Iterator,
+	#name : 'LinkedListIterator',
+	#superclass : 'Iterator',
 	#instVars : [
 		'nextLinkBlock',
 		'currentLink',
@@ -16,32 +16,34 @@ Class {
 		'isAtBeginning',
 		'linksStack'
 	],
-	#category : #'Iterators-Core'
+	#category : 'Iterators-Core',
+	#package : 'Iterators',
+	#tag : 'Core'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 LinkedListIterator class >> on: aValueLink nextLinkBlock: aBlockClosure [
 	^ self on: aValueLink nextLinkBlock: aBlockClosure extractBlock: [ :object | object ]
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 LinkedListIterator class >> on: aValueLink nextLinkBlock: aBlockClosure extractBlock: anotherBlockClosure [
 	^ self new
 		initializeOn: aValueLink nextLinkBlock: aBlockClosure extractBlock: anotherBlockClosure;
 		yourself
 ]
 
-{ #category : #converting }
+{ #category : 'converting' }
 LinkedListIterator >> asReverseIteratorFromCurrentLink [
 	^ ReverseLinkedListIterator on: currentLink nextLinkBlock: nextLinkBlock extractBlock: extractObjectFromLinkBlock
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 LinkedListIterator >> hasNext [
 	^ self nextLink isNotNil
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 LinkedListIterator >> initializeOn: object nextLinkBlock: aBlock extractBlock: anotherBlock [
 	currentLink := object.
 	nextLinkBlock := aBlock.
@@ -49,7 +51,7 @@ LinkedListIterator >> initializeOn: object nextLinkBlock: aBlock extractBlock: a
 	isAtBeginning := true
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LinkedListIterator >> next [
 	self checkHasNext.
 	currentLink := self nextLink.
@@ -57,14 +59,14 @@ LinkedListIterator >> next [
 	^ extractObjectFromLinkBlock value: currentLink
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 LinkedListIterator >> nextLink [
 	isAtBeginning
 		ifTrue: [ ^ currentLink ].
 	^ nextLinkBlock value: currentLink
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LinkedListIterator >> peek [
 	self checkHasNext.
 	^ extractObjectFromLinkBlock value: self nextLink

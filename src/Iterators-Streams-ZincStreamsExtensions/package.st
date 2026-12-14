@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-Streams-ZincStreamsExtensions' }
+Package { #name : 'Iterators-Streams-ZincStreamsExtensions' }

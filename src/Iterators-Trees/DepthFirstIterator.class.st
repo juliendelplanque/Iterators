@@ -2,26 +2,27 @@
 I walk a tree depth-first.
 "
 Class {
-	#name : #DepthFirstIterator,
-	#superclass : #TreeIterator,
+	#name : 'DepthFirstIterator',
+	#superclass : 'TreeIterator',
 	#instVars : [
 		'visitStack'
 	],
-	#category : #'Iterators-Trees'
+	#category : 'Iterators-Trees',
+	#package : 'Iterators-Trees'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 DepthFirstIterator >> hasNext [
 	^ visitStack isNotEmpty
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 DepthFirstIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 	super initializeForRoot: anObject childrenBlock: aBlock.
 	visitStack := Stack with: anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DepthFirstIterator >> next [
 	| next |
 	self hasNext
@@ -32,7 +33,7 @@ DepthFirstIterator >> next [
 	^ next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DepthFirstIterator >> peek [
 	self hasNext
 		ifFalse: [ self signalAtEnd ].

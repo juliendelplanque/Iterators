@@ -1,6 +1,6 @@
-Extension { #name : #GroupsOfIterator }
+Extension { #name : 'GroupsOfIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 GroupsOfIterator class >> example [
 	<exampleWithExpectedResult: '#((1 2) (3))'>
 	| iterator |

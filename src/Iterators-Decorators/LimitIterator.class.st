@@ -9,62 +9,64 @@ LimitIterator new
 	upToEnd. ""#(1 2)""
 "
 Class {
-	#name : #LimitIterator,
-	#superclass : #IteratorDecorator,
+	#name : 'LimitIterator',
+	#superclass : 'IteratorDecorator',
 	#instVars : [
 		'seenCount',
 		'limit'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 LimitIterator class >> limit: limit [
 	^ self new
 		limit: limit;
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 LimitIterator >> hasNext [
 	^ seenCount < self limit and: [ super hasNext ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 LimitIterator >> initialize [
 	super initialize.
 	seenCount := 0.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LimitIterator >> limit [
 	^ limit
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LimitIterator >> limit: anObject [
 	limit := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LimitIterator >> maximalUpToEndSize [
 	^ self limit
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LimitIterator >> next [
 	self checkHasNext.
 	seenCount := seenCount + 1.
 	^ super next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LimitIterator >> peek [
 	self checkHasNext.
 	^ super peek
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 LimitIterator >> printOn: aStream [
 	super printOn: aStream.
 	aStream nextPut: $(.

@@ -2,33 +2,35 @@
 I flatten objects coming from the iterator I wrap by iterating on their #iterator.
 "
 Class {
-	#name : #FlattenIterator,
-	#superclass : #IteratorDecorator,
+	#name : 'FlattenIterator',
+	#superclass : 'IteratorDecorator',
 	#instVars : [
 		'subIterator'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 FlattenIterator >> hasNext [
 	self retrieveSubIteratorIfNeeded.
 	^ subIterator isNotNil and: [ subIterator hasNext ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FlattenIterator >> next [
 	self retrieveSubIteratorIfNeeded.
 	^ subIterator next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FlattenIterator >> peek [
 	self retrieveSubIteratorIfNeeded.
 	^ subIterator peek
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 FlattenIterator >> retrieveSubIterator [
 	| filtered retrieved |
 	filtered := self decoratedIterator outputTo: #isEmpty rejectIt.
@@ -46,7 +48,7 @@ FlattenIterator >> retrieveSubIterator [
 	^ retrieved
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 FlattenIterator >> retrieveSubIteratorIfNeeded [
 	(subIterator isNotNil and: [ subIterator hasNext ])
 		ifTrue: [ ^ self ].

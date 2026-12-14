@@ -1,6 +1,6 @@
-Extension { #name : #IteratorDecorator }
+Extension { #name : 'IteratorDecorator' }
 
-{ #category : #'*Iterators-GTInspector' }
+{ #category : '*Iterators-GTInspector' }
 IteratorDecorator >> gtInspectorItemsIn: composite [
 	<gtInspectorPresentationOrder: 0>
 	^ composite fastTable

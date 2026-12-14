@@ -2,17 +2,18 @@
 I am an class holding tests for a depth-first tree iterator.
 "
 Class {
-	#name : #DepthFirstIteratorTest,
-	#superclass : #TreeIteratorTest,
-	#category : #'Iterators-Trees-Tests'
+	#name : 'DepthFirstIteratorTest',
+	#superclass : 'TreeIteratorTest',
+	#category : 'Iterators-Trees-Tests',
+	#package : 'Iterators-Trees-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 DepthFirstIteratorTest >> createIteratorOn: anObject [
 	^ DepthFirstIterator root: anObject childrenBlock: #allButFirst
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 DepthFirstIteratorTest >> iteratorWalk [
 	^ #(
 	#(1 #(2 #(2)) #(4 #(5 #(6 #(3))) #(4)))

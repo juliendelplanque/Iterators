@@ -2,29 +2,30 @@
 A FlatCollectIteratorTest is a test class for testing the behavior of FlatCollectIterator
 "
 Class {
-	#name : #FlatCollectIteratorTest,
-	#superclass : #IteratorDecoratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'FlatCollectIteratorTest',
+	#superclass : 'IteratorDecoratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 FlatCollectIteratorTest >> createIteratorOn: anObject [
 	^ (IteratorDecoratorFactory flatCollectIteratorFor: [ :x | x * 2 ])
 			decorate: anObject;
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FlatCollectIteratorTest >> iteratorWalk [
 	^ #(2 4 6 8 10 12 14 16 18 20)
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FlatCollectIteratorTest >> objectToWalk [
 	^ SequentialAccessIterator on: #((1 2) () (3 4 5) (6 7) (8) (9 10) ())
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 FlatCollectIteratorTest >> testSelectIteratorBeforeFlatCollectIterator [
 	"See issue https://github.com/juliendelplanque/Iterators/issues/31"
 	| selectBeforeFlatCollectIterator |

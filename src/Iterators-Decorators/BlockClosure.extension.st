@@ -1,6 +1,6 @@
-Extension { #name : #BlockClosure }
+Extension { #name : 'BlockClosure' }
 
-{ #category : #'*Iterators-Decorators' }
+{ #category : '*Iterators-Decorators' }
 BlockClosure >> iteratorShouldSplit: anObject [
 	^ self value: anObject
 ]

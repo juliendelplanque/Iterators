@@ -2,26 +2,27 @@
 I walk a tree breadth-first.
 "
 Class {
-	#name : #BreadthFirstIterator,
-	#superclass : #TreeIterator,
+	#name : 'BreadthFirstIterator',
+	#superclass : 'TreeIterator',
 	#instVars : [
 		'visitQueue'
 	],
-	#category : #'Iterators-Trees'
+	#category : 'Iterators-Trees',
+	#package : 'Iterators-Trees'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 BreadthFirstIterator >> hasNext [
 	^ visitQueue isNotEmpty
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 BreadthFirstIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 	super initializeForRoot: anObject childrenBlock: aBlock.
 	visitQueue := LinkedList with: anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BreadthFirstIterator >> next [
 	| next |
 	self hasNext
@@ -32,7 +33,7 @@ BreadthFirstIterator >> next [
 	^ next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BreadthFirstIterator >> peek [
 	self hasNext
 		ifFalse: [ self signalAtEnd ].

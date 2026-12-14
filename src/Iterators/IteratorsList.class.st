@@ -1,35 +1,37 @@
 Class {
-	#name : #IteratorsList,
-	#superclass : #Object,
+	#name : 'IteratorsList',
+	#superclass : 'Object',
 	#instVars : [
 		'iterators'
 	],
-	#category : #'Iterators-Wrappers'
+	#category : 'Iterators-Wrappers',
+	#package : 'Iterators',
+	#tag : 'Wrappers'
 }
 
-{ #category : #adding }
+{ #category : 'adding' }
 IteratorsList >> add: anIterator [
 	self iterators add: anIterator
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 IteratorsList >> initialize [
 	super initialize.
 	self iterators: OrderedCollection new.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorsList >> iterator [
 	"Returns an iterator that iterates on the iterators I hold."
 	^ self iterators basicIterator
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorsList >> iterators [
 	^ iterators
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorsList >> iterators: anObject [
 	iterators := anObject
 ]

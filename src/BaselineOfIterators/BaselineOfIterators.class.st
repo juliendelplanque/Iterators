@@ -1,10 +1,11 @@
 Class {
-	#name : #BaselineOfIterators,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfIterators
+	#name : 'BaselineOfIterators',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfIterators',
+	#package : 'BaselineOfIterators'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfIterators >> baseline: spec [
 	<baseline>
 	spec
@@ -48,7 +49,7 @@ BaselineOfIterators >> baseline: spec [
 				group: 'default' with: #('core' 'collections' 'shell-dsl' 'inspector-extensions' 'streams' 'streams-zinc' 'streams-tests' 'tests' 'benchmarks' ) ]
 ]
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfIterators >> neoCSVPlugin: spec [
 	spec baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV/repository' ].
 	spec
@@ -59,12 +60,12 @@ BaselineOfIterators >> neoCSVPlugin: spec [
 	spec group: 'neocsv-tests' with: #('neocsv' 'Iterators-NeoCSV-Tests')
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfIterators >> projectClass [
     ^ MetacelloCypressBaselineProject
 ]
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfIterators >> streamsPlugin: spec [
 	spec
 		package: 'Iterators-Streams' with: [ spec requires: #('Iterators') ];
@@ -75,7 +76,7 @@ BaselineOfIterators >> streamsPlugin: spec [
 	spec group: 'streams-tests' with: #('streams' 'Iterators-Streams-Tests')
 ]
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfIterators >> zincStreamsPlugin: spec [
 	spec package: 'Iterators-Streams-ZincStreamsExtensions' with: [ spec requires: #('Iterators-Streams') ].
 	

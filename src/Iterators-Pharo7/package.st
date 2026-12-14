@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-Pharo7' }
+Package { #name : 'Iterators-Pharo7' }

@@ -1,29 +1,31 @@
 Trait {
-	#name : #TIteratorDecoratorWithBlock,
+	#name : 'TIteratorDecoratorWithBlock',
 	#instVars : [
 		'block'
 	],
-	#category : #'Iterators-Traits'
+	#category : 'Iterators-Traits',
+	#package : 'Iterators',
+	#tag : 'Traits'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TIteratorDecoratorWithBlock classSide >> block: aBlock [
 	^ self new
 		block: aBlock;
 		yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TIteratorDecoratorWithBlock >> block [
 	^ block
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TIteratorDecoratorWithBlock >> block: anObject [
 	block := anObject
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TIteratorDecoratorWithBlock >> printOn: aStream [
 	super printOn: aStream.
 	aStream nextPut: $(.

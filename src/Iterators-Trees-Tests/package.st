@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-Trees-Tests' }
+Package { #name : 'Iterators-Trees-Tests' }

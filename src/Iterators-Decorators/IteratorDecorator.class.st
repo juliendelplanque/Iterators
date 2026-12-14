@@ -8,48 +8,50 @@ My subclasses can define additional behaviour to be done before or after delegat
 If I am used as is, I just delegate calls to #next, #peek and #hasNext to my #decoratedIterator.
 "
 Class {
-	#name : #IteratorDecorator,
-	#superclass : #Iterator,
+	#name : 'IteratorDecorator',
+	#superclass : 'Iterator',
 	#instVars : [
 		'decoratedIterator'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 IteratorDecorator class >> decorate: anIterator [
 	^ self new
 		decoratedIterator: anIterator;
 		yourself
 ]
 
-{ #category : #iterators }
+{ #category : 'iterators' }
 IteratorDecorator >> dataflowOrderIteratorsIterator [
 	^ ReverseLinkedListIterator on: self nextLinkBlock: [ :iterator | iterator decoratedIterator ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecorator >> decorate: anIterator [
 	"To make instance-side and class-side polymorphic."
 	self decoratedIterator: anIterator
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecorator >> decoratedIterator [
 	^ decoratedIterator
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecorator >> decoratedIterator: anObject [
 	decoratedIterator := anObject
 ]
 
-{ #category : #iterators }
+{ #category : 'iterators' }
 IteratorDecorator >> decoratedIteratorsIterator [
 	^ LinkedListIterator on: self nextLinkBlock: [ :iterator | iterator decoratedIterator ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorDecorator >> decoratesDecoratorIterator [
 	"Returns true if the iterator decorator decorates an iterator that is an iterator decorator.
 	 Else returns false. In particular, returns false if decorated iterator is nil.
@@ -57,7 +59,7 @@ IteratorDecorator >> decoratesDecoratorIterator [
 	^ self decoratedIterator isNotNil and: [ self decoratedIterator isDecorator ]
 ]
 
-{ #category : #'results-extraction' }
+{ #category : 'results-extraction' }
 IteratorDecorator >> extractResultsForIterator: iterator upTo: size [
 	"Trick to allow an iterator decorator to be the object that extract results of another iterator.
 	 This method is useful when used with DSL that provide a binary message for extracting an
@@ -72,32 +74,32 @@ IteratorDecorator >> extractResultsForIterator: iterator upTo: size [
 	^ (iterator outputTo: self) upToEnd
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorDecorator >> hasNext [
 	^ self decoratedIterator hasNext
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorDecorator >> isDecorator [
 	^ true
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecorator >> maximalUpToEndSize [
 	^ self decoratedIterator maximalUpToEndSize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecorator >> next [
 	^ self decoratedIterator next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecorator >> peek [
 	^ self decoratedIterator peek
 ]
 
-{ #category : #'input-output' }
+{ #category : 'input-output' }
 IteratorDecorator >> takeAsInput: anIterator [
 	^ self decorate: anIterator
 ]

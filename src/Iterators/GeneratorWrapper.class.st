@@ -11,23 +11,25 @@ Generators  produced using the pipe: method can be used in connection the | and 
 
 "
 Class {
-	#name : #GeneratorWrapper,
-	#superclass : #Iterator,
+	#name : 'GeneratorWrapper',
+	#superclass : 'Iterator',
 	#instVars : [
 		'wrappedGenerator',
 		'peek',
 		'hasNext'
 	],
-	#category : #'Iterators-Wrappers'
+	#category : 'Iterators-Wrappers',
+	#package : 'Iterators',
+	#tag : 'Wrappers'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 GeneratorWrapper class >> generator: generatorBlock [
 	"return an iterator based on the generator block"
 	^self new generator: generatorBlock 
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 GeneratorWrapper >> generator: generatorBlock [
 	wrappedGenerator := Generator on: generatorBlock.
 	hasNext := wrappedGenerator atEnd not.
@@ -36,12 +38,12 @@ GeneratorWrapper >> generator: generatorBlock [
 	
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 GeneratorWrapper >> hasNext [
 	^ hasNext
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorWrapper >> next [
 	| next |
 	hasNext ifFalse: [ IteratorIsAtEnd signal  ].
@@ -51,7 +53,7 @@ GeneratorWrapper >> next [
 	^next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorWrapper >> peek [
 	hasNext ifFalse: [ IteratorIsAtEnd signal].
 	^peek

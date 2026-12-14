@@ -1,6 +1,6 @@
-Extension { #name : #Iterator }
+Extension { #name : 'Iterator' }
 
-{ #category : #'*Iterators-Deprecated' }
+{ #category : '*Iterators-Deprecated' }
 Iterator >> expectedUpToEndSize [
 	self
 		deprecated: 'Use #maximalUpToEndSize instead.'
