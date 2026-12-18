@@ -1,3 +1,6 @@
+"
+I am an iterator that concatenates the iterators I wrap: I answer the elements of each wrapped iterator in turn. My subclass of `IteratorsWrapper` only changes how the next element is read.
+"
 Class {
 	#name : 'IteratorsConcatenater',
 	#superclass : 'IteratorsWrapper',

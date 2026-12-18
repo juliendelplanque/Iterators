@@ -1,3 +1,13 @@
+"
+I am an iterator decorator that walks the decorated iterator through an internal iterator. My subclasses implement `buildInternalIterator`, which builds that internal iterator. I rebuild it when the decorated iterator changes, as `shouldRebuildInternalIterator` says.
+
+## Variables
+
+### Instance variables
+
+- **iteratorToDecorateWhenPossible** (`Iterator`): the iterator I decorate, as set by `decoratedIterator:`.
+- **internalIterator** (`Iterator`): the internal iterator built from the decorated iterator. It is nil until it is built.
+"
 Class {
 	#name : 'IteratorDecoratorWithInternalIterator',
 	#superclass : 'IteratorDecorator',

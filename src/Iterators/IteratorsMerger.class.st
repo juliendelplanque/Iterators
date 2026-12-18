@@ -1,3 +1,12 @@
+"
+I am an iterator that combines the next elements of the iterators I wrap with a block. The block receives one argument for each wrapped iterator.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): the block that combines the elements.
+"
 Class {
 	#name : 'IteratorsMerger',
 	#superclass : 'IteratorsWrapper',

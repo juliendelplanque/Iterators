@@ -1,3 +1,12 @@
+"
+I am a list of iterators that I combine with `&` and `|`. The `&` message adds an iterator to me, and `|` answers an `IteratorsWrapper` that holds me.
+
+## Variables
+
+### Instance variables
+
+- **iterators** (`Collection` of `Iterator`): the iterators that I hold, in the order they were added.
+"
 Class {
 	#name : 'IteratorsList',
 	#superclass : 'Object',
