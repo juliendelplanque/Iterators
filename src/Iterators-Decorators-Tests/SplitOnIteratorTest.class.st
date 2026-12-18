@@ -4,8 +4,9 @@ A SplitOnIteratorTest is a test class for testing the behavior of SplitOnIterato
 Class {
 	#name : 'SplitOnIteratorTest',
 	#superclass : 'IteratorDecoratorTest',
-	#category : 'Iterators-Decorators-Tests',
-	#package : 'Iterators-Decorators-Tests'
+	#category : 'Iterators-Decorators-Tests-Core',
+	#package : 'Iterators-Decorators-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'iterator creation' }
