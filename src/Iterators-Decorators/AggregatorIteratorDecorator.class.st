@@ -17,6 +17,13 @@ Class {
 	#tag : 'Decorators'
 }
 
+{ #category : 'testing' }
+AggregatorIteratorDecorator class >> isAbstract [
+	"Answer true for the abstract root of the hierarchy, which is never instantiated."
+
+	^ self == AggregatorIteratorDecorator
+]
+
 { #category : 'private' }
 AggregatorIteratorDecorator >> aggregateUpToEnd [
 	self subclassResponsibility

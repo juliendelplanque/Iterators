@@ -4,8 +4,9 @@ I am an class holding tests for a depth-first tree iterator.
 Class {
 	#name : 'DepthFirstIteratorTest',
 	#superclass : 'TreeIteratorTest',
-	#category : 'Iterators-Trees-Tests',
-	#package : 'Iterators-Trees-Tests'
+	#category : 'Iterators-Trees-Tests-Core',
+	#package : 'Iterators-Trees-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'iterator creation' }

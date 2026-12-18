@@ -7,8 +7,9 @@ Class {
 	#instVars : [
 		'next'
 	],
-	#category : 'Iterators-Streams',
-	#package : 'Iterators-Streams'
+	#category : 'Iterators-Streams-Core',
+	#package : 'Iterators-Streams',
+	#tag : 'Core'
 }
 
 { #category : 'accessing' }

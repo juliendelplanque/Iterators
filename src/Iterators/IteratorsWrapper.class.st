@@ -1,3 +1,12 @@
+"
+I am an iterator that wraps an `IteratorsList` and answers the elements of the iterators it holds. My subclasses decide how these elements are combined.
+
+## Variables
+
+### Instance variables
+
+- **wrappedIterators** (`IteratorsList`): the list of iterators that I wrap.
+"
 Class {
 	#name : 'IteratorsWrapper',
 	#superclass : 'Iterator',

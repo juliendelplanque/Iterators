@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'sequenceableCollection'
 	],
-	#category : 'Iterators-CollectionsExtensions-Tests',
-	#package : 'Iterators-CollectionsExtensions-Tests'
+	#category : 'Iterators-CollectionsExtensions-Tests-Core',
+	#package : 'Iterators-CollectionsExtensions-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'running' }

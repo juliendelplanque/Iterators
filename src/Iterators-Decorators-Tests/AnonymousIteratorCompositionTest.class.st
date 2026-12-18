@@ -4,8 +4,9 @@ An AnonymousIteratorCompositionTest is a test class for testing the behavior of 
 Class {
 	#name : 'AnonymousIteratorCompositionTest',
 	#superclass : 'IteratorDecoratorTest',
-	#category : 'Iterators-Decorators-Tests',
-	#package : 'Iterators-Decorators-Tests'
+	#category : 'Iterators-Decorators-Tests-Core',
+	#package : 'Iterators-Decorators-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'iterator creation' }

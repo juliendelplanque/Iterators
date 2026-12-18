@@ -4,8 +4,9 @@ A SkipIteratorTest is a test class for testing the behavior of SkipIterator
 Class {
 	#name : 'SkipIteratorTest',
 	#superclass : 'IteratorDecoratorTest',
-	#category : 'Iterators-Decorators-Tests',
-	#package : 'Iterators-Decorators-Tests'
+	#category : 'Iterators-Decorators-Tests-Core',
+	#package : 'Iterators-Decorators-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'iterator creation' }

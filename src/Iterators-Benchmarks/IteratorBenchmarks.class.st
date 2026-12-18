@@ -1,11 +1,21 @@
+"
+I run the benchmarks of the iterators. Each method of `methodsToBenchmark` runs for `benchTime`, and my `run` answers the time that each one took.
+
+## Variables
+
+### Instance variables
+
+- **benchTime** (`Duration`): the time that each benchmark runs for. The `defaultBenchTime` method answers five seconds.
+"
 Class {
 	#name : 'IteratorBenchmarks',
 	#superclass : 'Object',
 	#instVars : [
 		'benchTime'
 	],
-	#category : 'Iterators-Benchmarks',
-	#package : 'Iterators-Benchmarks'
+	#category : 'Iterators-Benchmarks-Core',
+	#package : 'Iterators-Benchmarks',
+	#tag : 'Core'
 }
 
 { #category : 'benchmarking' }

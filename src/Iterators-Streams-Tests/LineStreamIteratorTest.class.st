@@ -8,8 +8,9 @@ Class {
 		'fileMock',
 		'fileMockReadStream'
 	],
-	#category : 'Iterators-Streams-Tests',
-	#package : 'Iterators-Streams-Tests'
+	#category : 'Iterators-Streams-Tests-Core',
+	#package : 'Iterators-Streams-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'iterator creation' }

@@ -4,8 +4,9 @@ I am an abstract class holding tests for a tree iterator.
 Class {
 	#name : 'TreeIteratorTest',
 	#superclass : 'IteratorTest',
-	#category : 'Iterators-Trees-Tests',
-	#package : 'Iterators-Trees-Tests'
+	#category : 'Iterators-Trees-Tests-Core',
+	#package : 'Iterators-Trees-Tests',
+	#tag : 'Core'
 }
 
 { #category : 'testing' }
