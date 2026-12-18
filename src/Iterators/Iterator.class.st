@@ -6,30 +6,32 @@ I am an abstract iterator. I define the minimal API that should be understood by
 - #hasNext returns true if there is a next object available, else returns false.
 "
 Class {
-	#name : #Iterator,
-	#superclass : #Object,
-	#category : #'Iterators-Core'
+	#name : 'Iterator',
+	#superclass : 'Object',
+	#category : 'Iterators-Core',
+	#package : 'Iterators',
+	#tag : 'Core'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 Iterator >> atEnd [
 	"Returns true if the iterator can not provide more objects."
 	^ self hasNext not
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> basicIterator [
 	"To be polymorphic with objects providing a basicIterator."
 	^ self
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 Iterator >> checkHasNext [
 	self hasNext
 		ifFalse: [ self signalAtEnd ].
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> decoratedIterator [
 	"An iterator decorates no other iterator.
 	 This method make Iterator and IteratorDecorator polymorphic.
@@ -37,28 +39,28 @@ Iterator >> decoratedIterator [
 	^ nil
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 Iterator >> hasNext [
 	^ self subclassResponsibility
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 Iterator >> isDecorator [
 	^ false
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> iterator [
 	"To be polymorphic with objects providing an iterator."
 	^ self withCollectionAPI
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> last [
 	^ (self decoratedBy: [ :x :y | y ] foldIt) next 
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> maximalUpToEndSize [
 	"This method is used as the size of the collection to create when the iterators are run.
 	 Subclasses might override it if they know the expected size of the resulting collection.
@@ -69,52 +71,52 @@ Iterator >> maximalUpToEndSize [
 	^ 100
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> next [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'input-output' }
+{ #category : 'input-output' }
 Iterator >> outputTo: anIteratorDecorator [
 	^ anIteratorDecorator decorate: self
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 Iterator >> peek [
 	^ self subclassResponsibility
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 Iterator >> signalAtEnd [
 	IteratorIsAtEnd signalIterator: self
 ]
 
-{ #category : #computing }
+{ #category : 'computing' }
 Iterator >> upTo: size as: aCollectionClass [
 	^ aCollectionClass extractResultsForIterator: self upTo: size
 ]
 
-{ #category : #computing }
+{ #category : 'computing' }
 Iterator >> upTo: size into: anAddableCollection [
 	^ anAddableCollection extractResultsForIterator: self upTo: size
 ]
 
-{ #category : #computing }
+{ #category : 'computing' }
 Iterator >> upToEnd [
 	^ self upToEndAs: Array
 ]
 
-{ #category : #computing }
+{ #category : 'computing' }
 Iterator >> upToEndAs: aCollectionClass [
 	^ self upTo: Float infinity as: aCollectionClass
 ]
 
-{ #category : #computing }
+{ #category : 'computing' }
 Iterator >> upToEndDiscardingResult [
 	^ self upToEndInto: NullAddableObject
 ]
 
-{ #category : #computing }
+{ #category : 'computing' }
 Iterator >> upToEndInto: aAddableCollection [
 	^ self upTo: Float infinity into: aAddableCollection
 ]

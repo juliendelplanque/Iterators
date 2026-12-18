@@ -2,17 +2,18 @@
 A NeoCSVIteratorTest is a test class for testing the behavior of NeoCSVIterator
 "
 Class {
-	#name : #NeoCSVIteratorTest,
-	#superclass : #IteratorTest,
-	#category : #'Iterators-NeoCSV-Tests'
+	#name : 'NeoCSVIteratorTest',
+	#superclass : 'IteratorTest',
+	#category : 'Iterators-NeoCSV-Tests',
+	#package : 'Iterators-NeoCSV-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 NeoCSVIteratorTest >> createIteratorOn: anObject [
 	^ NeoCSVIterator neoCSVReader: anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NeoCSVIteratorTest >> iteratorWalk [
 	^ #(
 (1  2  3)
@@ -22,7 +23,7 @@ NeoCSVIteratorTest >> iteratorWalk [
 )
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NeoCSVIteratorTest >> objectToWalk [
 	^ (NeoCSVReader on: '1,2,3
 4,5,6

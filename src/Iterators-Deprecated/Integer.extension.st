@@ -1,6 +1,6 @@
-Extension { #name : #Integer }
+Extension { #name : 'Integer' }
 
-{ #category : #'*Iterators-Deprecated' }
+{ #category : '*Iterators-Deprecated' }
 Integer >> groupIt [
 	self
 		deprecated: 'This method is deprecated, use #groupsOfIt instead.'

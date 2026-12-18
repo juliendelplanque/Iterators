@@ -13,47 +13,49 @@ decoratedIterator (from class IteratorDecorator) is the input I draw elements fr
 generatorWrapper is the generator I use to actually produce the elements. #hasNext, #next, and #peek methods delegate to this one.
 "
 Class {
-	#name : #GeneratorDecorator,
-	#superclass : #IteratorDecorator,
+	#name : 'GeneratorDecorator',
+	#superclass : 'IteratorDecorator',
 	#traits : 'TIteratorDecoratorWithBlock',
 	#classTraits : 'TIteratorDecoratorWithBlock classTrait',
 	#instVars : [
 		'pipeBlock',
 		'genWrapper'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 GeneratorDecorator class >> pipe: block [
 	"returns an iterator based on the block. See the test for an example."
 
 	^ self new pipe: block
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorDecorator >> decorate: inputIterator [
 	super decorate: inputIterator.
 	genWrapper := GeneratorWrapper
 		generator: [ :gen | pipeBlock value: inputIterator value: gen ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorDecorator >> hasNext [
 	^ genWrapper hasNext
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorDecorator >> next [
 	^ genWrapper next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorDecorator >> peek [
 	^genWrapper peek
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 GeneratorDecorator >> pipe: aBlock [
 	pipeBlock := aBlock
 ]

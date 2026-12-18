@@ -1,11 +1,11 @@
-Extension { #name : #NeoCSVReader }
+Extension { #name : 'NeoCSVReader' }
 
-{ #category : #'*Iterators-NeoCSV' }
+{ #category : '*Iterators-NeoCSV' }
 NeoCSVReader >> basicIterator [
 	^ NeoCSVIterator neoCSVReader: self
 ]
 
-{ #category : #'*Iterators-NeoCSV' }
+{ #category : '*Iterators-NeoCSV' }
 NeoCSVReader >> iterator [
 	^ self basicIterator withCollectionAPI
 ]

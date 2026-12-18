@@ -1,10 +1,11 @@
 Class {
-	#name : #IteratorTestsExtensionsToSystem,
-	#superclass : #TestCase,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'IteratorTestsExtensionsToSystem',
+	#superclass : 'TestCase',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testBlockClosureCollectIt [
 	| block iterator |
 	block := [ :x | x + 1  ].
@@ -14,7 +15,7 @@ IteratorTestsExtensionsToSystem >> testBlockClosureCollectIt [
 	self assert: iterator block equals: block
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testBlockClosureRejectIt [
 	| block iterator |
 	block := [ :x | true ].
@@ -26,7 +27,7 @@ IteratorTestsExtensionsToSystem >> testBlockClosureRejectIt [
 	self deny: (iterator block value: #foo)	"Ensure that the block is negated."
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testBlockClosureSelectIt [
 	| block iterator |
 	block := [ :x | x = 1 ].
@@ -36,19 +37,19 @@ IteratorTestsExtensionsToSystem >> testBlockClosureSelectIt [
 	self assert: iterator block equals: block
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testCollectionClassDecorate [
 	self assert: ((1 to: 10) iterator outputTo: Array) equals: #(1 2 3 4 5 6 7 8 9 10).
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testCollectionDecorate [
 	| col |
 	col := OrderedCollection new.
 	self assert: ((1 to: 10) iterator outputTo: col) equals: #(1 2 3 4 5 6 7 8 9 10) asOrderedCollection.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testSymbolCollectIt [
 	| symbol iterator |
 	symbol := #squared.
@@ -58,7 +59,7 @@ IteratorTestsExtensionsToSystem >> testSymbolCollectIt [
 	self assert: iterator block equals: symbol
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testSymbolRejectIt [
 	| symbol iterator |
 	symbol := #odd.
@@ -70,7 +71,7 @@ IteratorTestsExtensionsToSystem >> testSymbolRejectIt [
 	self deny: (iterator block value: 1)	"Ensure that the block is negated."
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTestsExtensionsToSystem >> testSymbolSelectIt [
 	| symbol iterator |
 	symbol := #odd.

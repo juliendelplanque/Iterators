@@ -1,6 +1,6 @@
-Extension { #name : #SequenceableCollection }
+Extension { #name : 'SequenceableCollection' }
 
-{ #category : #'*Iterators' }
+{ #category : '*Iterators' }
 SequenceableCollection class >> extractResultsForIterator: iterator upTo: size [
 	| actualSize expectedUpToEndSize |
 	actualSize := 0.

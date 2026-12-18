@@ -1,17 +1,19 @@
 Class {
-	#name : #IteratorsMerger,
-	#superclass : #IteratorsWrapper,
+	#name : 'IteratorsMerger',
+	#superclass : 'IteratorsWrapper',
 	#traits : 'TIteratorDecoratorWithBlock',
 	#classTraits : 'TIteratorDecoratorWithBlock classTrait',
-	#category : #'Iterators-Wrappers'
+	#category : 'Iterators-Wrappers',
+	#package : 'Iterators',
+	#tag : 'Wrappers'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorsMerger >> next [
 	^ self block valueWithArguments: super next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorsMerger >> peek [
 	^ self block valueWithArguments: super peek
 ]

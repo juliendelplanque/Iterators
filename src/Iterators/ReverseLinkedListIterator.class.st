@@ -2,22 +2,24 @@
 I am similar to my superclass but I do the walk in reverse order.
 "
 Class {
-	#name : #ReverseLinkedListIterator,
-	#superclass : #LinkedListIterator,
-	#category : #'Iterators-Core'
+	#name : 'ReverseLinkedListIterator',
+	#superclass : 'LinkedListIterator',
+	#category : 'Iterators-Core',
+	#package : 'Iterators',
+	#tag : 'Core'
 }
 
-{ #category : #converting }
+{ #category : 'converting' }
 ReverseLinkedListIterator >> asReverseIteratorFromCurrentLink [
 	^ LinkedListIterator on: currentLink nextLinkBlock: nextLinkBlock extractBlock: extractObjectFromLinkBlock
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 ReverseLinkedListIterator >> hasNext [
 	^ linksStack isNotEmpty
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 ReverseLinkedListIterator >> initializeLinksStack [
 	| linkedListIterator |
 	linkedListIterator := LinkedListIterator on: currentLink nextLinkBlock: nextLinkBlock extractBlock: extractObjectFromLinkBlock.
@@ -26,7 +28,7 @@ ReverseLinkedListIterator >> initializeLinksStack [
 		whileTrue: [ linksStack push: linkedListIterator next ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 ReverseLinkedListIterator >> initializeOn: object nextLinkBlock: aBlock extractBlock: anotherBlock [
 	currentLink := object.
 	nextLinkBlock := aBlock.
@@ -34,13 +36,13 @@ ReverseLinkedListIterator >> initializeOn: object nextLinkBlock: aBlock extractB
 	self initializeLinksStack
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 ReverseLinkedListIterator >> next [
 	self checkHasNext.
 	^ linksStack pop
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 ReverseLinkedListIterator >> peek [
 	self checkHasNext.
 	^ linksStack top

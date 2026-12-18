@@ -2,42 +2,44 @@
 An IteratorTest is a test class for testing the behavior of Iterator
 "
 Class {
-	#name : #IteratorTest,
-	#superclass : #TestCase,
+	#name : 'IteratorTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'iterator'
 	],
-	#category : #'Iterators-Tests-Core'
+	#category : 'Iterators-Tests-Core',
+	#package : 'Iterators-Tests',
+	#tag : 'Core'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorTest class >> isAbstract [
 	^ self = IteratorTest
 ]
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 IteratorTest >> createIteratorOn: anObject [
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorTest >> iteratorWalk [
 	"Returns the walk that is expected to be done by the iterator under test."
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorTest >> objectToWalk [
 	^ self subclassResponsibility
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 IteratorTest >> setUp [
 	super setUp.
 	iterator := self createIteratorOn: self objectToWalk
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testAtEndNext [
 	self iteratorWalk size timesRepeat: [ 
 		self deny: iterator atEnd.
@@ -46,7 +48,7 @@ IteratorTest >> testAtEndNext [
 	self assert: iterator atEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testDecoratedBy [
 	| decorating decorator |
 	decorator := IteratorDecorator new.
@@ -56,14 +58,14 @@ IteratorTest >> testDecoratedBy [
 	self assert: decorating decoratedIterator equals: iterator
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testDecoratedByDuplicateRemoverIterator [
 	iterator := iterator removeDuplicates.
 	
 	self assert: iterator upToEnd equals: self iteratorWalk asOrderedCollection removeDuplicates asArray
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testHasNext [
 	self iteratorWalk size timesRepeat: [ 
 		self assert: iterator hasNext.
@@ -72,14 +74,14 @@ IteratorTest >> testHasNext [
 	self deny: iterator hasNext
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testLast [
 	self assert: iterator last equals: self iteratorWalk last.
 	
 	self should: [ iterator next ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testNext [
 	self iteratorWalk do: [ :object |
 		self assert: iterator next equals: object ].
@@ -87,7 +89,7 @@ IteratorTest >> testNext [
 	self should: [ iterator next ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 IteratorTest >> testOutputTo [
 	| decorating decorator |
 	decorator := IteratorDecorator new.
@@ -97,7 +99,7 @@ IteratorTest >> testOutputTo [
 	self assert: decorating decoratedIterator equals: iterator
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testPeek [
 	self iteratorWalk do: [ :object |
 		self assert: iterator peek equals: object.
@@ -106,21 +108,21 @@ IteratorTest >> testPeek [
 	self should: [ iterator peek ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testUpToAs [
 	self
 		assertCollection: (iterator upTo: (self iteratorWalk size / 2) rounded as: OrderedCollection)
 		equals: ((self iteratorWalk copyFrom: 1 to: (self iteratorWalk size / 2) rounded) as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testUpToEndAs [
 	self
 		assertCollection: (iterator upToEndAs: OrderedCollection)
 		equals: (self iteratorWalk as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testUpToEndInto [
 	| colToAdd |
 	colToAdd := OrderedCollection new.
@@ -135,7 +137,7 @@ IteratorTest >> testUpToEndInto [
 		equals: (({ 1 . 2 } , self iteratorWalk) as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testUpToInto [
 	| colToAdd |
 	colToAdd := OrderedCollection new.
@@ -150,7 +152,7 @@ IteratorTest >> testUpToInto [
 		equals: (({ 1 . 2 } , (self iteratorWalk copyFrom: 1 to: (self iteratorWalk size / 2) rounded)) as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 IteratorTest >> testWithCollectionAPI [
 	| withCollectionAPI |
 	withCollectionAPI := iterator withCollectionAPI.

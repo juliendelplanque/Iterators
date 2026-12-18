@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-Decorators' }
+Package { #name : 'Iterators-Decorators' }

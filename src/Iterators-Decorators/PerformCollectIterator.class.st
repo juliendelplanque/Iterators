@@ -2,23 +2,25 @@
 Special kind of collect iterator that uses #perform:withArguments: to execute the method having #selector with #arguments on incoming objects.
 "
 Class {
-	#name : #PerformCollectIterator,
-	#superclass : #IteratorDecorator,
+	#name : 'PerformCollectIterator',
+	#superclass : 'IteratorDecorator',
 	#instVars : [
 		'selector',
 		'arguments'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PerformCollectIterator class >> selector: selector [
 	^ self new
 		selector: selector;
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PerformCollectIterator class >> selector: selector arguments: arguments [
 	^ self new
 		selector: selector;
@@ -26,38 +28,38 @@ PerformCollectIterator class >> selector: selector arguments: arguments [
 		yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIterator >> arguments [
 	^ arguments
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIterator >> arguments: anObject [
 	arguments := anObject
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 PerformCollectIterator >> initialize [
 	super initialize.
 	self arguments: #()
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIterator >> next [
 	^ self decoratedIterator next perform: self selector withArguments: self arguments
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIterator >> peek [
 	^ self decoratedIterator peek perform: self selector withArguments: self arguments
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIterator >> selector [
 	^ selector
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIterator >> selector: anObject [
 	selector := anObject
 ]

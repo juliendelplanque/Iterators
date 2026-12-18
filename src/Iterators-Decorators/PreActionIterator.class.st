@@ -2,12 +2,14 @@
 I apply my action before #next is called on the iterator I decorate.
 "
 Class {
-	#name : #PreActionIterator,
-	#superclass : #ConditionalActionIteratorDecorator,
-	#category : #'Iterators-Decorators-Decorators'
+	#name : 'PreActionIterator',
+	#superclass : 'ConditionalActionIteratorDecorator',
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PreActionIterator >> next [
 	self shouldApplyActionOnNext
 		ifTrue: [ self block cull: self peek ].

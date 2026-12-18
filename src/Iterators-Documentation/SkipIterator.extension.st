@@ -1,6 +1,6 @@
-Extension { #name : #SkipIterator }
+Extension { #name : 'SkipIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SkipIterator class >> example [
 	<exampleWithExpectedResult: '#(3)'>
 	| iterator |

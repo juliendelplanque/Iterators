@@ -2,53 +2,55 @@
 I provide a behaviour similar to SequenceableCollection>>#groupsOf:atATimeCollect: method.
 "
 Class {
-	#name : #GroupsOfIterator,
-	#superclass : #BufferizedIterator,
+	#name : 'GroupsOfIterator',
+	#superclass : 'BufferizedIterator',
 	#instVars : [
 		'groupClass',
 		'groupSize'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 GroupsOfIterator >> bufferizeNext [
 	buffer := self decoratedIterator upTo: self groupSize as: self groupClass
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GroupsOfIterator >> defaultGroupClass [
 	^ Array
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GroupsOfIterator >> groupClass [
 	^ groupClass ifNil: [ groupClass := self defaultGroupClass ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GroupsOfIterator >> groupClass: anObject [
 	groupClass := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GroupsOfIterator >> groupSize [
 	^ groupSize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GroupsOfIterator >> groupSize: anObject [
 	groupSize := anObject
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 GroupsOfIterator >> hasNext [
 	buffer ifNil: [ self bufferizeNext ].
 	
 	^ buffer size = self groupSize
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GroupsOfIterator >> maximalUpToEndSize [
 	^ super maximalUpToEndSize // self groupSize
 ]

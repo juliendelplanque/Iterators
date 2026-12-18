@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-Streams' }
+Package { #name : 'Iterators-Streams' }

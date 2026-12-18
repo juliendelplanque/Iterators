@@ -1,6 +1,6 @@
-Extension { #name : #SortFunction }
+Extension { #name : 'SortFunction' }
 
-{ #category : #'*Iterators-FactoryDSL' }
+{ #category : '*Iterators-FactoryDSL' }
 SortFunction >> sortIt [
 	^ IteratorDecoratorFactory sortIteratorFor: self
 ]

@@ -2,15 +2,16 @@
 I am an iterator that wrap a Stream understanding #nextLine.
 "
 Class {
-	#name : #LineStreamIterator,
-	#superclass : #StreamIterator,
+	#name : 'LineStreamIterator',
+	#superclass : 'StreamIterator',
 	#instVars : [
 		'next'
 	],
-	#category : #'Iterators-Streams'
+	#category : 'Iterators-Streams',
+	#package : 'Iterators-Streams'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LineStreamIterator >> next [
 	next ifNotNil: [ 
 		|toReturn|
@@ -22,7 +23,7 @@ LineStreamIterator >> next [
 	^ self next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 LineStreamIterator >> peek [
 	next ifNotNil: [ 
 		^ next ].

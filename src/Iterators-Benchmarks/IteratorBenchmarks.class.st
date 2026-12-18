@@ -1,13 +1,14 @@
 Class {
-	#name : #IteratorBenchmarks,
-	#superclass : #Object,
+	#name : 'IteratorBenchmarks',
+	#superclass : 'Object',
 	#instVars : [
 		'benchTime'
 	],
-	#category : #'Iterators-Benchmarks'
+	#category : 'Iterators-Benchmarks',
+	#package : 'Iterators-Benchmarks'
 }
 
-{ #category : #benchmarking }
+{ #category : 'benchmarking' }
 IteratorBenchmarks >> benchDoubleEven [
 	<benchmark>
 	(((((((((1 to: 100000) basicIterator
@@ -21,7 +22,7 @@ IteratorBenchmarks >> benchDoubleEven [
 		outputTo: #even selectIt) > Array
 ]
 
-{ #category : #benchmarking }
+{ #category : 'benchmarking' }
 IteratorBenchmarks >> benchDoubleEvenWithLimit [
 	<benchmark>
 	((((((((((1 to: 100000) basicIterator
@@ -36,33 +37,33 @@ IteratorBenchmarks >> benchDoubleEvenWithLimit [
 		outputTo: 100 limitIt) > Array
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorBenchmarks >> benchTime [
 	^ benchTime
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorBenchmarks >> benchTime: anObject [
 	benchTime := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorBenchmarks >> defaultBenchTime [
 	^ 5 seconds
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 IteratorBenchmarks >> initialize [
 	super initialize.
 	self benchTime: self defaultBenchTime
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorBenchmarks >> methodsToBenchmark [
 	^ (Pragma allNamed: #benchmark in: self class) collect: #method
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 IteratorBenchmarks >> run [
 	^ self methodsToBenchmark collect: [ :method |
 		{ 

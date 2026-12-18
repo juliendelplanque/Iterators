@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-GTInspector' }
+Package { #name : 'Iterators-GTInspector' }

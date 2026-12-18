@@ -2,12 +2,14 @@
 I apply my action after #next has been called on the iterator I decorate.
 "
 Class {
-	#name : #PostActionIterator,
-	#superclass : #ConditionalActionIteratorDecorator,
-	#category : #'Iterators-Decorators-Decorators'
+	#name : 'PostActionIterator',
+	#superclass : 'ConditionalActionIteratorDecorator',
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PostActionIterator >> next [
 	self shouldApplyActionOnNext
 		ifTrue: [ 

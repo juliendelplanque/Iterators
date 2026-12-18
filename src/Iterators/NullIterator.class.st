@@ -5,27 +5,29 @@ I implement the null object design pattern for iterators.
 - #next and #peek always raises IteratorIsAtEnd error.
 "
 Class {
-	#name : #NullIterator,
-	#superclass : #Iterator,
-	#category : #'Iterators-Core'
+	#name : 'NullIterator',
+	#superclass : 'Iterator',
+	#category : 'Iterators-Core',
+	#package : 'Iterators',
+	#tag : 'Core'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 NullIterator >> hasNext [
 	^ false
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NullIterator >> maximalUpToEndSize [
 	^ 0
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NullIterator >> next [
 	self signalAtEnd
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NullIterator >> peek [
 	self signalAtEnd
 ]

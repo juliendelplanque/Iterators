@@ -2,12 +2,13 @@
 A PerformCollectIteratorTest is a test class for testing the behavior of PerformCollectIterator
 "
 Class {
-	#name : #PerformCollectIteratorTest,
-	#superclass : #IteratorDecoratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'PerformCollectIteratorTest',
+	#superclass : 'IteratorDecoratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 PerformCollectIteratorTest >> createIteratorOn: anObject [
 	^ (PerformCollectIterator decorate: anObject)
 			selector: #*;
@@ -15,7 +16,7 @@ PerformCollectIteratorTest >> createIteratorOn: anObject [
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PerformCollectIteratorTest >> iteratorWalk [
 	^ #(2 4 6 8 10 12 14 16 18 20)
 ]

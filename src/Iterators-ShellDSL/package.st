@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-ShellDSL' }
+Package { #name : 'Iterators-ShellDSL' }

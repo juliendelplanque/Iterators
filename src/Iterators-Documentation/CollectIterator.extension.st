@@ -1,6 +1,6 @@
-Extension { #name : #CollectIterator }
+Extension { #name : 'CollectIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 CollectIterator class >> example [
 	<exampleWithExpectedResult: '#(2 4 6)'>
 	| iterator |

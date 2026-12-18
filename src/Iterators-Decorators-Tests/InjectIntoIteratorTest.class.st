@@ -2,12 +2,13 @@
 An InjectIntoIteratorTest is a test class for testing the behavior of InjectIntoIterator
 "
 Class {
-	#name : #InjectIntoIteratorTest,
-	#superclass : #IteratorDecoratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'InjectIntoIteratorTest',
+	#superclass : 'IteratorDecoratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 InjectIntoIteratorTest >> createIteratorOn: anObject [
 	^ (InjectIntoIterator decorate: anObject)
 			baseValue: 10;
@@ -15,13 +16,13 @@ InjectIntoIteratorTest >> createIteratorOn: anObject [
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 InjectIntoIteratorTest >> iteratorWalk [
 	"Returns the walk that is expected to be done by the iterator under test."
 	^ #(65)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 InjectIntoIteratorTest >> testEmptyIterator [
 	self assert: (self createIteratorOn: NullIterator new) next equals: 10
 ]

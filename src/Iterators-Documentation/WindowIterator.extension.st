@@ -1,6 +1,6 @@
-Extension { #name : #WindowIterator }
+Extension { #name : 'WindowIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 WindowIterator class >> example [
 	<exampleWithExpectedResult: '#((1 2) (3))'>
 	| iterator |

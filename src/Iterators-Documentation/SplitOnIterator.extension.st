@@ -1,6 +1,6 @@
-Extension { #name : #SplitOnIterator }
+Extension { #name : 'SplitOnIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SplitOnIterator class >> example [
 	<exampleWithExpectedResult: '#((1) (3))'>
 	| iterator |
@@ -10,7 +10,7 @@ SplitOnIterator class >> example [
 		outputTo: Array
 ]
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 SplitOnIterator class >> example2 [
 	<exampleWithExpectedResult: '#((1) (3))'>
 	| iterator |

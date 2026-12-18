@@ -6,23 +6,24 @@ I provide a way to make enter NeoCSVREader's object stream into Iterators framew
 Thus, one can decorate this iterator with any iterator decorator to transform incoming objects lazily.
 "
 Class {
-	#name : #NeoCSVIterator,
-	#superclass : #Iterator,
+	#name : 'NeoCSVIterator',
+	#superclass : 'Iterator',
 	#instVars : [
 		'neoCSVReader',
 		'next'
 	],
-	#category : #'Iterators-NeoCSV'
+	#category : 'Iterators-NeoCSV',
+	#package : 'Iterators-NeoCSV'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 NeoCSVIterator class >> neoCSVReader: neoCSVReader [
 	^ self new
 		neoCSVReader: neoCSVReader;
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 NeoCSVIterator >> hasNext [
 	next ifNotNil: [ ^ true ].
 	
@@ -35,17 +36,17 @@ NeoCSVIterator >> hasNext [
 	^ true
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NeoCSVIterator >> neoCSVReader [
 	^ neoCSVReader
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NeoCSVIterator >> neoCSVReader: anObject [
 	neoCSVReader := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NeoCSVIterator >> next [
 	next ifNotNil: [ 
 		|toReturn|
@@ -57,7 +58,7 @@ NeoCSVIterator >> next [
 	^ self next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NeoCSVIterator >> peek [
 	next ifNotNil: [ 
 		^ next ].

@@ -2,22 +2,23 @@
 An IteratorDecoratorTest is a test class for testing the behavior of IteratorDecorator
 "
 Class {
-	#name : #IteratorDecoratorTest,
-	#superclass : #IteratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'IteratorDecoratorTest',
+	#superclass : 'IteratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorDecoratorTest class >> isAbstract [
 	^ self = IteratorDecoratorTest
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecoratorTest >> objectToWalk [
 	^ SequentialAccessIterator on: #(1 2 3 4 5 6 7 8 9 10)
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 IteratorDecoratorTest >> testTakeAsInput [
 	| decorated |
 	decorated := IntervalIterator start: 1 end: 10.

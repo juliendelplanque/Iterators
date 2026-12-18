@@ -1,19 +1,21 @@
 Class {
-	#name : #IteratorDecoratorWithInternalIterator,
-	#superclass : #IteratorDecorator,
+	#name : 'IteratorDecoratorWithInternalIterator',
+	#superclass : 'IteratorDecorator',
 	#instVars : [
 		'iteratorToDecorateWhenPossible',
 		'internalIterator'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 IteratorDecoratorWithInternalIterator >> buildInternalIterator [
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecoratorWithInternalIterator >> decoratedIterator [
 	"Here we lie so the clients do not realise we use multiple iterators internally."
 	internalIterator ifNil: [ ^ nil ].
@@ -22,7 +24,7 @@ IteratorDecoratorWithInternalIterator >> decoratedIterator [
 	] on: IteratorIsAtEnd do: [ nil ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecoratorWithInternalIterator >> decoratedIterator: anIterator [
 	iteratorToDecorateWhenPossible := anIterator.
 	self resetInternalIteratorIfPossible.
@@ -31,29 +33,29 @@ IteratorDecoratorWithInternalIterator >> decoratedIterator: anIterator [
 	^ super decoratedIterator: internalIterator
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 IteratorDecoratorWithInternalIterator >> hasNext [
 	^ internalIterator hasNext
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecoratorWithInternalIterator >> next [
 	^ internalIterator next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 IteratorDecoratorWithInternalIterator >> peek [
 	^ internalIterator peek
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 IteratorDecoratorWithInternalIterator >> resetInternalIteratorIfPossible [
 	internalIterator := nil.
 	self shouldRebuildInternalIterator ifFalse: [ ^ self ].
 	internalIterator := self buildInternalIterator
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 IteratorDecoratorWithInternalIterator >> shouldRebuildInternalIterator [
 	^ true
 ]

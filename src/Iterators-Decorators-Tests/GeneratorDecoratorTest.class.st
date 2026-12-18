@@ -2,12 +2,13 @@
 A GeneratorDecoratorTest is a test class for testing the behavior of GeneratorDecorator
 "
 Class {
-	#name : #GeneratorDecoratorTest,
-	#superclass : #IteratorDecoratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'GeneratorDecoratorTest',
+	#superclass : 'IteratorDecoratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 GeneratorDecoratorTest >> createIteratorOn: anObject [
 	"anObject is an 1 to 10 iterator"
 
@@ -15,14 +16,14 @@ GeneratorDecoratorTest >> createIteratorOn: anObject [
 		pipe: [ :in :gen | [ in atEnd ] whileFalse: [ gen yield: in next * 3 ] ]) decorate: anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 GeneratorDecoratorTest >> iteratorWalk [
 	"Returns the walk that is expected to be done by the iterator under test."
 
 	^ (1 to: 10) collect: [ :i | i*3 ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 GeneratorDecoratorTest >> testPipingGenerator [
 	"Test a generator used in a pipe expression."
 

@@ -1,6 +1,6 @@
-Extension { #name : #InjectIntoIterator }
+Extension { #name : 'InjectIntoIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 InjectIntoIterator class >> example [
 	<exampleWithExpectedResult: '#(16)'>
 	| iterator |

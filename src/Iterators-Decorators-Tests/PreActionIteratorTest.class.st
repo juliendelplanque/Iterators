@@ -1,22 +1,23 @@
 Class {
-	#name : #PreActionIteratorTest,
-	#superclass : #IteratorDecoratorTest,
-	#category : #'Iterators-Decorators-Tests'
+	#name : 'PreActionIteratorTest',
+	#superclass : 'IteratorDecoratorTest',
+	#category : 'Iterators-Decorators-Tests',
+	#package : 'Iterators-Decorators-Tests'
 }
 
-{ #category : #'iterator creation' }
+{ #category : 'iterator creation' }
 PreActionIteratorTest >> createIteratorOn: anIterator [
 	^ (PreActionIterator decorate: anIterator)
 			block: [ :x | 42 ]; "Result of the block is discarded."
 			yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 PreActionIteratorTest >> iteratorWalk [
 	^ #(1 2 3 4 5 6 7 8 9 10)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 PreActionIteratorTest >> testExectionOrder [
 	| order |
 	order := OrderedCollection new.

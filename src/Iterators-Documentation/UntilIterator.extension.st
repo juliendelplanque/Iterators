@@ -1,6 +1,6 @@
-Extension { #name : #UntilIterator }
+Extension { #name : 'UntilIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 UntilIterator class >> example [
 	<exampleWithExpectedResult: '#(1 3)'>
 	| iterator |

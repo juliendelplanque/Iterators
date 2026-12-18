@@ -4,47 +4,49 @@ I am an abstract iterator that aggregates the objects gathered from the iterator
 My concrete subclasses should implement #aggregateUpToEnd to define how to aggregate objects.
 "
 Class {
-	#name : #AggregatorIteratorDecorator,
-	#superclass : #IteratorDecorator,
+	#name : 'AggregatorIteratorDecorator',
+	#superclass : 'IteratorDecorator',
 	#traits : 'TIteratorDecoratorWithBlock',
 	#classTraits : 'TIteratorDecoratorWithBlock classTrait',
 	#instVars : [
 		'aggregatedValue',
 		'returnedAggregatedValue'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #private }
+{ #category : 'private' }
 AggregatorIteratorDecorator >> aggregateUpToEnd [
 	self subclassResponsibility
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 AggregatorIteratorDecorator >> hasNext [
 	^ returnedAggregatedValue not
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 AggregatorIteratorDecorator >> initialize [
 	super initialize.
 	returnedAggregatedValue := false
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AggregatorIteratorDecorator >> maximalUpToEndSize [
 	"Aggregators aggregate underlaying stream as a single object."
 	^ 1
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AggregatorIteratorDecorator >> next [
 	self peek.
 	returnedAggregatedValue := true.
 	^ aggregatedValue
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AggregatorIteratorDecorator >> peek [
 	aggregatedValue
 		ifNil: [ 

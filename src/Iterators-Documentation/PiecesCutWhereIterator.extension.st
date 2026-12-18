@@ -1,6 +1,6 @@
-Extension { #name : #PiecesCutWhereIterator }
+Extension { #name : 'PiecesCutWhereIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 PiecesCutWhereIterator class >> example [
 	<exampleWithExpectedResult: '#(#(1 2) #(3 1 6 1 2) #(3 4))'>
 	| iterator |

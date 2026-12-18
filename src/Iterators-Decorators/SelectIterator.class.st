@@ -3,17 +3,19 @@ I select the object returned by #next method of the iterator I decorate using th
 I the evalution of the #block returns true, I return the object. Else I ignore the object and try the #next one.
 "
 Class {
-	#name : #SelectIterator,
-	#superclass : #IteratorDecorator,
+	#name : 'SelectIterator',
+	#superclass : 'IteratorDecorator',
 	#traits : 'TIteratorDecoratorWithBlock',
 	#classTraits : 'TIteratorDecoratorWithBlock classTrait',
 	#instVars : [
 		'next'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 SelectIterator >> hasNext [
 	next ifNotNil: [ ^ true ].
 	[ 
@@ -26,7 +28,7 @@ SelectIterator >> hasNext [
 	^ true
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 SelectIterator >> next [
 	next ifNotNil: [ 
 		|toReturn|
@@ -38,7 +40,7 @@ SelectIterator >> next [
 	^ self next
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 SelectIterator >> peek [
 	next ifNotNil: [ 
 		^ next ].

@@ -1,1 +1,1 @@
-Package { #name : #'Iterators-Benchmarks' }
+Package { #name : 'Iterators-Benchmarks' }

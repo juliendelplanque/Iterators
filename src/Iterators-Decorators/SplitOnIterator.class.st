@@ -4,24 +4,26 @@ Those groups are delimited by my #objectToSplitOn.
 Incoming objects matching #objectToSplitOn are not included in the groups I produce.
 "
 Class {
-	#name : #SplitOnIterator,
-	#superclass : #BufferizedIterator,
+	#name : 'SplitOnIterator',
+	#superclass : 'BufferizedIterator',
 	#instVars : [
 		'objectToSplitOn',
 		'firstTimeAtEnd',
 		'splittedOnLastObject'
 	],
-	#category : #'Iterators-Decorators-Decorators'
+	#category : 'Iterators-Decorators-Decorators',
+	#package : 'Iterators-Decorators',
+	#tag : 'Decorators'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 SplitOnIterator class >> objectToSplitOn: objectToSplitOn [
 	^ self new
 		objectToSplitOn: objectToSplitOn;
 		yourself
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 SplitOnIterator >> bufferizeNext [
 	| untilIterator |
 	self decoratedIterator hasNext
@@ -47,26 +49,26 @@ SplitOnIterator >> bufferizeNext [
 		ifFalse: [ splittedOnLastObject := true ].
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 SplitOnIterator >> hasNext [
 	buffer ifNil: [ self bufferizeNext ].
 	
 	^ buffer isNotNil
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 SplitOnIterator >> initialize [
 	super initialize.
 	firstTimeAtEnd := true.
 	splittedOnLastObject := false.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 SplitOnIterator >> objectToSplitOn [
 	^ objectToSplitOn
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 SplitOnIterator >> objectToSplitOn: anObject [
 	objectToSplitOn := anObject
 ]

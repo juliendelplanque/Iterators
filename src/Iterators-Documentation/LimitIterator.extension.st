@@ -1,6 +1,6 @@
-Extension { #name : #LimitIterator }
+Extension { #name : 'LimitIterator' }
 
-{ #category : #'*Iterators-Documentation' }
+{ #category : '*Iterators-Documentation' }
 LimitIterator class >> example [
 	<exampleWithExpectedResult: '#(1 2)'>
 	| iterator |

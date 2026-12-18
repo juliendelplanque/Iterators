@@ -1,6 +1,6 @@
-Extension { #name : #Object }
+Extension { #name : 'Object' }
 
-{ #category : #'*Iterators-Pharo7' }
+{ #category : '*Iterators-Pharo7' }
 Object >> enclosedElement [
 	^ self enclosedSetElement
 ]
