@@ -8,8 +8,9 @@ Class {
 	#instVars : [
 		'stream'
 	],
-	#category : 'Iterators-Streams',
-	#package : 'Iterators-Streams'
+	#category : 'Iterators-Streams-Core',
+	#package : 'Iterators-Streams',
+	#tag : 'Core'
 }
 
 { #category : 'instance creation' }

@@ -13,8 +13,9 @@ Class {
 	#instVars : [
 		'benchTime'
 	],
-	#category : 'Iterators-Benchmarks',
-	#package : 'Iterators-Benchmarks'
+	#category : 'Iterators-Benchmarks-Core',
+	#package : 'Iterators-Benchmarks',
+	#tag : 'Core'
 }
 
 { #category : 'benchmarking' }
