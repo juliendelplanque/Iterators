@@ -7,8 +7,9 @@ Class {
 	#instVars : [
 		'visitStack'
 	],
-	#category : 'Iterators-Trees',
-	#package : 'Iterators-Trees'
+	#category : 'Iterators-Trees-Core',
+	#package : 'Iterators-Trees',
+	#tag : 'Core'
 }
 
 { #category : 'testing' }
