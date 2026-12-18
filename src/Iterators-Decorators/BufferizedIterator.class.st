@@ -12,6 +12,13 @@ Class {
 	#tag : 'Decorators'
 }
 
+{ #category : 'testing' }
+BufferizedIterator class >> isAbstract [
+	"Answer true for the abstract root of the hierarchy, which is never instantiated."
+
+	^ self == BufferizedIterator
+]
+
 { #category : 'private' }
 BufferizedIterator >> bufferizeNext [
 	"Fill the #buffer instance variable with a collection of next objects to return."

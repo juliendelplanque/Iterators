@@ -17,6 +17,13 @@ Class {
 	#tag : 'Core'
 }
 
+{ #category : 'testing' }
+TreeIterator class >> isAbstract [
+	"Answer true for the abstract root of the hierarchy, which is never instantiated."
+
+	^ self == TreeIterator
+]
+
 { #category : 'instance creation' }
 TreeIterator class >> root: anObject childrenBlock: aBlock [
 	^ self new

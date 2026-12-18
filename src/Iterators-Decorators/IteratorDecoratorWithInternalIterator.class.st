@@ -20,6 +20,13 @@ Class {
 	#tag : 'Decorators'
 }
 
+{ #category : 'testing' }
+IteratorDecoratorWithInternalIterator class >> isAbstract [
+	"Answer true for the abstract root of the hierarchy, which is never instantiated."
+
+	^ self == IteratorDecoratorWithInternalIterator
+]
+
 { #category : 'private' }
 IteratorDecoratorWithInternalIterator >> buildInternalIterator [
 	^ self subclassResponsibility

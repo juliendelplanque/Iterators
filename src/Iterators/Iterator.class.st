@@ -14,6 +14,13 @@ Class {
 }
 
 { #category : 'testing' }
+Iterator class >> isAbstract [
+	"Answer true for the abstract root of the hierarchy, which is never instantiated."
+
+	^ self == Iterator
+]
+
+{ #category : 'testing' }
 Iterator >> atEnd [
 	"Returns true if the iterator can not provide more objects."
 	^ self hasNext not
