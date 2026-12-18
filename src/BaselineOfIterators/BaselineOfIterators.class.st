@@ -51,13 +51,15 @@ BaselineOfIterators >> baseline: spec [
 
 { #category : 'baselines' }
 BaselineOfIterators >> neoCSVPlugin: spec [
-	spec baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV/repository' ].
+
+	spec baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV:v16' ].
+
 	spec
-		package: 'Iterators-NeoCSV' with: [ spec requires: #('Iterators' 'NeoCSV') ];
-		package: 'Iterators-NeoCSV-Tests' with: [ spec requires: #('Iterators-Tests' 'Iterators-NeoCSV') ].
-	
-	spec group: 'neocsv' with: #('Iterators-NeoCSV').
-	spec group: 'neocsv-tests' with: #('neocsv' 'Iterators-NeoCSV-Tests')
+		package: 'Iterators-NeoCSV' with: [ spec requires: #( 'Iterators' 'NeoCSV' ) ];
+		package: 'Iterators-NeoCSV-Tests' with: [ spec requires: #( 'Iterators-Tests' 'Iterators-NeoCSV' ) ].
+
+	spec group: 'neocsv' with: #( 'Iterators-NeoCSV' ).
+	spec group: 'neocsv-tests' with: #( 'neocsv' 'Iterators-NeoCSV-Tests' )
 ]
 
 { #category : 'accessing' }
